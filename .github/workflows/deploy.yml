@@ -24,23 +24,44 @@ jobs:
           U=$(jq -r .inputs.url "$GITHUB_EVENT_PATH")
           echo "::add-mask::$U"
           case "$U" in
-            https://d2ol7oe51mr4n9.cloudfront.net/*|https://jangpa-ai.netlify.app/) ;;
+            https://d2ol7oe51mr4n9.cloudfront.net/*) ;;
             *) echo "URL not allowed"; exit 1 ;;
           esac
           curl -fsS --proto '=https' -o new.html "$U"
-          test "$(wc -c < new.html)" -gt 300000
+          test "$(wc -c < new.html)" -gt 30000
           grep -q 'const eps=' new.html
           grep -q 'jangpa_ai' new.html
-          mv new.html index.html
-          sha256sum index.html
+          grep -q '</html>\|</script>' new.html
+      - name: Move images into img folder
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, os, re
+          h = open('new.html', encoding='utf-8', newline='').read()
+          os.makedirs('img', exist_ok=True)
+          def out(m):
+              b = base64.b64decode(m[2])
+              n = 'img/' + hashlib.sha256(b).hexdigest()[:12] + '.' + m[1].replace('jpeg', 'jpg')
+              open(n, 'wb').write(b)
+              return n
+          h = re.sub(r'data:image/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)', out, h)
+          used = set(re.findall(r'img/[0-9a-f]{12}\.(?:jpg|png|webp)', h))
+          lost = [n for n in used if not os.path.exists(n)]
+          if lost:
+              raise SystemExit('missing images: ' + ', '.join(lost))
+          for n in os.listdir('img'):
+              if 'img/' + n not in used:
+                  os.remove('img/' + n)
+          open('index.html', 'w', encoding='utf-8', newline='').write(h)
+          print(len(h), 'chars,', len(used), 'images')
+          PY
+          rm new.html
+          mkdir _site && cp -r index.html img _site/
       - name: Save copy
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
+          git add -A index.html img
           git diff --cached --quiet || { git commit -m "Update site"; git push; }
-      - name: Prepare
-        run: mkdir _site && cp index.html _site/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
