@@ -1,0 +1,48 @@
+name: Deploy site
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: HTML file URL
+        required: true
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch and check HTML
+        run: |
+          U=$(jq -r .inputs.url "$GITHUB_EVENT_PATH")
+          echo "::add-mask::$U"
+          case "$U" in
+            https://d2ol7oe51mr4n9.cloudfront.net/*|https://jangpa-ai.netlify.app/) ;;
+            *) echo "URL not allowed"; exit 1 ;;
+          esac
+          curl -fsS --proto '=https' -o new.html "$U"
+          test "$(wc -c < new.html)" -gt 300000
+          grep -q 'const eps=' new.html
+          grep -q 'jangpa_ai' new.html
+          mv new.html index.html
+          sha256sum index.html
+      - name: Save copy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || { git commit -m "Update site"; git push; }
+      - name: Prepare
+        run: mkdir _site && cp index.html _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v5
