@@ -174,17 +174,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
 </style>
 <div class="grid" id="grid"></div>
-<div class="mh">
-<div class="card">
-<img class="face" src="img/5885bdcd2f29.webp" alt="캐릭터 민하 얼굴" loading="lazy">
-<h3>캐릭터 민하 (MINHA)</h3>
-<p class="mut" style="margin:0">얼굴은 모든 회차에서 고정하고, 의상·장소·능력은 매 화 바꿉니다. 브랜드 제품을 소품이나 의상으로 자연스럽게 녹일 수 있는 캐릭터 IP예요.</p>
-<dl>
-<dt>포맷</dt><dd>16:9 · 약 30초 · 한국어 대사 + 영어 자막</dd>
-<dt>장르</dt><dd>판타지 응징, 재난 구출, 반전 드라마</dd>
-<dt>제작</dt><dd>Seedance 2.5 기반 실사 생성, 편집·자막 직접 후작업</dd>
-</dl>
-</div>
+<div class="mh" style="grid-template-columns:minmax(0,1fr)">
 <div>
 <div class="rows" id="eps"></div>
 <p class="note">인스타그램 @jangpa_ai 릴스 조회수 기준, 2026년 12월 29일 확인. 누르면 바로 영상이 재생돼요.</p>
@@ -193,17 +183,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 </div>
 <div data-sp="yura" hidden>
 <div class="grid" id="ygrid"></div>
-<div class="mh">
-<div class="card">
-<img class="face" src="img/05c97ddcd688.webp" alt="캐릭터 유라 얼굴" loading="lazy" style="aspect-ratio:1/1;object-position:50% 30%">
-<h3>캐릭터 유라 (YURA)</h3>
-<p class="mut" style="margin:0">긴 은발에 붉은 매듭 방울 귀걸이, 검은 트랙 재킷을 입은 소녀. 각성하면 눈이 금빛으로 빛나고 손끝의 붉은 실로 싸우는 애니메이션 호러 캐릭터 IP예요.</p>
-<dl>
-<dt>포맷</dt><dd>16:9 · 한국어 대사 + 영어 자막</dd>
-<dt>장르</dt><dd>애니메이션 호러</dd>
-<dt>제작</dt><dd>Higgsfield · Kling 4.5 Preview</dd>
-</dl>
-</div>
+<div class="mh" style="grid-template-columns:minmax(0,1fr)">
 <div>
 <div class="rows" id="yeps"></div>
 <p class="note">인스타그램 @jangpa_ai 릴스 조회수 기준, 2026년 12월 29일 확인. 누르면 바로 영상이 재생돼요.</p>
@@ -215,18 +195,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 <p class="note">인스타그램 @jangpa_ai 릴스 조회수 기준, 2026년 12월 29일 확인. 누르면 바로 영상이 재생돼요.</p>
 </div>
 <div data-sp="seoa" hidden>
-<div class="mh">
-<div class="card">
-<img class="face" src="img/885b543711ce.webp" alt="캐릭터 서아 얼굴" loading="lazy" style="aspect-ratio:1/1;object-position:50% 30%">
-<h3>캐릭터 서아 (SEOA)</h3>
-<p class="mut" style="margin:0">긴 갈색 머리의 여성 서아. 자신이 죽을 운명일 때마다 검은 고양이 루나의 아홉 목숨이 하나씩 사라지는 실사 시리즈의 주인공이에요.</p>
-<dl>
-<dt>포맷</dt><dd>16:9 · 한국어 + 영어 캡션</dd>
-<dt>제작</dt><dd>Higgsfield · HappyWan</dd>
-</dl>
-</div>
+<div class="mh" style="grid-template-columns:minmax(0,1fr)">
 <div>
-<div class="grid" id="sgrid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:16px"></div>
+<div class="grid" id="sgrid"></div>
 <p class="note">인스타그램 @jangpa_ai 릴스 조회수 기준, 2026년 12월 29일 확인. 누르면 바로 영상이 재생돼요.</p>
 </div>
 </div>
@@ -614,9 +585,13 @@ footer{font-size:12px;padding-block:18px}
 /* swipe rows */
 .stabs{flex-wrap:wrap!important;overflow:visible!important;gap:4px 8px!important;justify-content:space-between;margin-inline:0!important;padding-inline:0!important;width:100%!important}
 .stab{font-size:13.5px!important;letter-spacing:-.03em;padding-bottom:5px!important}
-.grid{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);gap:10px!important;margin-inline:calc(-1*max(5vw,16px))!important;padding-inline:max(5vw,16px);padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.grid::-webkit-scrollbar{display:none}
-.grid>*{flex:0 0 auto;scroll-snap-align:start}
+.ch,.bg,.svs,.dm,.grid{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);gap:10px!important;margin-inline:calc(-1*max(5vw,16px))!important;padding-inline:max(5vw,16px);padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ch::-webkit-scrollbar,.bg::-webkit-scrollbar,.svs::-webkit-scrollbar,.dm::-webkit-scrollbar,.grid::-webkit-scrollbar{display:none}
+.ch>*,.bg>*,.svs>*,.dm>*,.grid>*{flex:0 0 auto;scroll-snap-align:start}
+.ch>*{width:80%}
+.bg>*{width:72%}
+.svs>*{width:82%}
+.dm>*{width:78%}
 .grid>*{width:62%}
 .grid>.tile:only-child{width:100%}
 .grid{margin-bottom:24px}
@@ -624,41 +599,6 @@ footer{font-size:12px;padding-block:18px}
 .tile .meta b{font-size:14px}
 .tile .meta span{font-size:13px}
 .dm .dmc{flex-wrap:wrap}
-/* three across: channels, brand, contact */
-.ch,.bg,.dm{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
-.cc{padding:10px 8px!important;border-radius:12px!important}
-.cc .h{flex-direction:column;align-items:flex-start!important;gap:6px!important}
-.cc .logo{width:28px!important;height:28px!important;border-radius:8px!important}
-.cc .logo svg{width:16px;height:16px}
-.cc h3{font-size:12px!important;line-height:1.25}
-.cc small{font-size:10px!important}
-.ch .nums{gap:6px 10px!important;margin:8px 0 0!important}
-.ch .nums b{font-size:16px!important}
-.ch .nums span{font-size:10px!important}
-.cc p{display:none}
-.bg .card{padding:9px 8px!important;border-radius:10px!important}
-.bg .card h3{font-size:12px!important;line-height:1.25}
-.bg .card p{font-size:10px!important;line-height:1.45!important}
-.dm .dmc{flex-direction:column;align-items:flex-start!important;padding:10px 8px!important;gap:6px!important}
-.dm .dmc>div:nth-of-type(1){min-width:0!important;width:100%}
-.dmc .dl{width:30px!important;height:30px!important;border-radius:9px!important}
-.dmc .dl svg{width:16px!important;height:16px!important}
-.dm .dmc b{font-size:12.5px!important}
-.dm .dmc small{font-size:10px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dm .acts{flex-direction:column;gap:4px!important}
-.dm .acts .btn{min-height:28px!important;font-size:11px!important;padding:0 6px!important;width:100%}
-/* three across: services */
-.svs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
-.svs .sv{padding:8px!important;border-radius:12px!important}
-.svm{width:calc(100% + 16px)!important;margin:-8px -8px 8px!important;aspect-ratio:1/1!important;border-radius:12px 12px 0 0!important}
-.svm .cap{display:none}
-.svm .sb{width:30px!important;height:30px!important;margin:-15px 0 0 -15px!important;box-shadow:0 0 0 3px rgba(229,50,45,.25)!important}
-.svm .sb::after{left:12px!important;top:9px!important;border-left-width:9px!important;border-top-width:6px!important;border-bottom-width:6px!important}
-.sv .tag{font-size:9.5px!important;padding:2px 6px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.sv h3{font-size:12.5px!important;margin:6px 0 4px!important;line-height:1.3}
-.sv p{font-size:11px!important;line-height:1.45!important;margin-bottom:6px!important}
-.sv ul{font-size:10.5px!important;padding-left:13px!important;margin-bottom:6px!important;line-height:1.45!important}
-.sv .btn{min-height:30px!important;font-size:10.5px!important;padding:0 4px!important;white-space:nowrap;letter-spacing:-.03em;align-self:stretch!important;justify-content:center}
 .dm>#copied{position:fixed;left:16px;right:16px;bottom:16px;width:auto!important;min-height:0;z-index:30;text-align:center;pointer-events:none;font-size:14px;border-radius:12px}
 .dm>#copied:not(:empty){background:#0a0a0a;color:#fff!important;padding:12px 14px}
 .dm>#copied:empty{display:none}
